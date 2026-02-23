@@ -1,0 +1,19 @@
+name: AssppWeb
+package: cloud.lazycat.app.assppweb
+version: 0.0.1
+description:
+license: https://choosealicense.com/licenses/mit/
+homepage: https://github.com/Lakr233/AssppWeb
+author: Lakr233
+application:
+  subdomain: assppweb
+  routes:
+    - /=http://assppweb.cloud.lazycat.app.assppweb.lzcapp:8080
+services:
+  assppweb:
+    mark: 2ffd346 # ghcr.io/lakr233/assppweb:2ffd346
+    image: registry.lazycat.cloud/u7842111934/lakr233/assppweb:c8875beace02865f
+    binds:
+      - /lzcapp/var/data:/data
+    environment:
+      - DATA_DIR=/data
